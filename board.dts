@@ -118,6 +118,9 @@
 		vote-register = <0x5200c>;      // their enable_reg (gcc-sdmmagpie.c)
 		votes = <18 19 20 21 23>;       // enable_mask: wrap1_core_2x, wrap1_core, the two bus clocks and the engine's
 		                                // (tools/qupclocks.py gcc-sdmmagpie.c 1 1)
+		// The configuration package the vendor's driver sends the chip (goodix_gt9886_cfg_f10.bin, compiled into Android's kernel
+		// as firmware/goodix_gt9886_cfg_f10.bin.ihex): a file of fw/ in the small image; the chip scans only with it.
+		config = "goodix_gt9886_cfg_f10.bin";
 	};
 
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
