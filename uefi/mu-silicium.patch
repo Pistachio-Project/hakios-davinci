@@ -1,5 +1,5 @@
 diff --git a/BootShim/BootShim.S b/BootShim/BootShim.S
-index 4d20855..3c3b17b 100644
+index 4d20855..3760e2f 100644
 --- a/BootShim/BootShim.S
 +++ b/BootShim/BootShim.S
 @@ -28,6 +28,27 @@ _CopyLoop:
@@ -17,7 +17,7 @@ index 4d20855..3c3b17b 100644
 +  ldr   w6, [x4, #4]    /* Payload Size */
 +  add   x6, x6, #23     /* Header + Round Up to 16 */
 +  and   x6, x6, #~15
-+  movz  x5, #(PAYLOAD_BASE >> 16), lsl #16
++  ldr   x5, =PAYLOAD_BASE   /* (a literal: the base may lie above 4 GB) */
 +
 +_PayloadLoop:
 +  ldp   x2, x3, [x4], #16
@@ -30,6 +30,14 @@ index 4d20855..3c3b17b 100644
    ldr   x5, =FD_BASE
  
  _Entry:
+@@ -36,6 +57,7 @@ _Entry:
+ _Dead:
+   b     _Dead
+ 
++.ltorg                  /* the literals before _Payload: the UEFI image follows the shim directly */
+ .text
+ .align 4
+ 
 diff --git a/BootShim/Makefile b/BootShim/Makefile
 index 1aa5912..f169ae3 100644
 --- a/BootShim/Makefile

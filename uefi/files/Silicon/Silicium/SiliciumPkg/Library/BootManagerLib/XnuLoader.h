@@ -5,7 +5,9 @@
 // The boot shim copies everything appended after the UEFI FD to this address.
 // The region is marked reserved in the device memory map.
 //
-#define XNU_PAYLOAD_BASE      0xF0000000ULL
+#ifndef XNU_PAYLOAD_BASE
+#define XNU_PAYLOAD_BASE      0x1F8C00000ULL  /* davinci: the top 64 MB of RAM (the memory map's "XNU Payload") */
+#endif
 #define XNU_PAYLOAD_MAX_SIZE  0x04000000ULL
 #define XNU_PAYLOAD_MAGIC     0x50554E58 // "XNUP"
 

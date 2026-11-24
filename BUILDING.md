@@ -41,3 +41,22 @@ Documentation/images.md through images.
 `.gitignore` keeps the usual ones out, and `tools/device.py add` leaves the same files where they are when it brings
 the package in from a directory; the check in `.github/workflows/` holds every push to the kernel's checks of a
 package.
+
+## davinci: the UEFI, the loader and a first run (as done on 2026-11-24)
+
+```sh
+uefi/apply.sh ../mu-silicium EXTRACT          # EXTRACT: UEFIReader's output for this phone's xbl
+cd ../mu-silicium && PAYLOAD_BASE=0x1F8C00000 python3 build_uefi.py -d davinci -r RELEASE
+cp Build/davinciPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd BootShim/BootShim.bin ../hakios-xnu-kernel/firmware/davinci/uefi/
+cp Resources/DTBs/davinci.dtb ../hakios-xnu-kernel/firmware/davinci/uefi/device-tree.dtb
+cd ../hakios-xnu-kernel
+LOADER_CFLAGS="-DPAYLOAD_BASE=0x1F8C00000ULL" arch/arm64/boot/build.sh
+```
+
+The payload lives in the top 64 MB of RAM (0x1F8C00000): the memory map's "XNU Payload", the shim's
+PAYLOAD_BASE and the loader's must say the same. Below it the RAM from 0xA2000000 up is one block, about
+5.4 GB for the kernel (at 0xF0000000, as on the first phones, it cut the RAM into 1.2 and 4.2 GB).
+
+fastboot uploads stall on some USB 3 ports of the host: one `fastboot boot` per bootloader session, a few
+seconds after the phone appears, through a USB 2.0 hub. SM7150 has no hypervisor watchdog: a hang needs the
+power key held for about 15 s. Do not leave the phone on a still screen (AMOLED).
