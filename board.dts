@@ -9,7 +9,12 @@
 
 	// Nothing yet: a feature is listed once its driver has been seen to work on this board
 	// (Documentation/porting.md goes through them in the order to try).
-	features = <>;
+	// Each seen working on the phone, 2026-11-24 (RAM boot, HakiOS's own init): cpufreq-epss (OSM group 0 raised
+	// to 1804 MHz), buttons-pmic (power press), ddr-rpmh (looking only), battery-uefi (80 %, 4146 mV),
+	// touch-gt9889 (taps at their places, after the vendor's configuration package), torch-pm6150l (lit 2 s),
+	// haptic-pmic-ldo (a 200 ms pulse felt).
+	features = "cpufreq-epss", "buttons-pmic", "ddr-rpmh", "battery-uefi", "touch-gt9889", "torch-pm6150l",
+	           "haptic-pmic-ldo";
 
 	// The loader under davinciPkg: it tells the board by the GOP framebuffer, Silicium's "Display Reserved"
 	// region of the memory map (SimpleFbDxe).

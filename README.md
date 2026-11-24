@@ -17,13 +17,15 @@ on the phone" are three different statements: give the date and the Darwin build
 | What | Feature / boot argument | State |
 | --- | --- | --- |
 | Boot to the home screen | — | |
-| Touch | | |
-| Buttons | `buttons-pmic` / `buttons=1` | |
-| CPU frequency | `cpufreq-epss` / `cpufreq=1` | |
+| Touch | `touch-gt9889` / `touchscreen=1` | works (2026-11-24): taps at their places; needs `fw/goodix_gt9886_cfg_f10.bin` from the vendor kernel |
+| Buttons | `buttons-pmic` / `buttons=1` | works: power and volume keys watched |
+| CPU frequency | `cpufreq-epss` / `cpufreq=1` | partial: the A55s raised to 1804 MHz; the A76s' OSM is not the hardware's to run (left alone) |
 | Brightness | `backlight { }` / `backlight=` | |
 | Temperature | `thermal { }` / `thermal=` | |
 | GPU | `gpu-a660` / `gpu=1` | |
-| Sound, camera, Wi-Fi, haptics | | |
+| Battery | `battery-uefi` / `battery=1` | works: through the firmware's charger (`uefi-charger-no-this`) |
+| Haptics, flashlight | `haptic-pmic-ldo`, `torch-pm6150l` | work: a pulse felt, the LED lit |
+| Sound, camera, Wi-Fi, GPU | | not started (GPU: Adreno 618 has no driver; DSPs need an APCS mailbox) |
 
 `tools/boards.py status davinci` on the main branch lists every feature with what it still needs.
 
