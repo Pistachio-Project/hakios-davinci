@@ -42,6 +42,16 @@
 		bootargs = "fb_scan=0";       // command-mode panel without display-scan yet: frames on a timer
 	};
 
+	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
+	// room; cust stays where it was: repurposing cust bootlooped Android). 24 GiB, blocks of 4096 bytes.
+	storage {
+		type-guid = "7c3457ef-0000-11aa-aa11-00306543ecac";
+		unique-guid = "4a311851-f8e0-4e0d-8875-8c9e3b88ad68";
+		first-lba = <9013248>;
+		last-lba = <15304698>;
+		write-first = <2042368>;
+	};
+
 	// The panel: qcom,mdss_dsi_ss_fhd_ea_f10_cmd ("ss ea fhd cmd dsi panel")
 	backlight {
 		type = "soft";                  // "dcs" (0x51, 2 bytes, max 2047) once the clocks are checked on the phone

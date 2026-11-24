@@ -20,7 +20,7 @@ gConfigurationDescriptor[] = {
   {"Sdc1GpioConfigOff", 0xA00},
   {"Sdc2GpioConfigOff", 0xA00},
   {"EnableSDHCSwitch", 0x1},
-  {"EnableUfsIOC", 1},
+  {"EnableUfsIOC", 0},   // davinci: UFS0 is not IO-coherent in its IORT (stock uefiplat.cfg has no entry: 0); 1 makes HALIOMMU refuse the attach (0x18)
   {"UfsSmmuConfigForOtherBootDev", 1},
   {"SecurityFlag", 0xC4},
   {"TzAppsRegnAddr", 0x86D00000},
