@@ -60,3 +60,24 @@ PAYLOAD_BASE and the loader's must say the same. Below it the RAM from 0xA200000
 fastboot uploads stall on some USB 3 ports of the host: one `fastboot boot` per bootloader session, a few
 seconds after the phone appears, through a USB 2.0 hub. SM7150 has no hypervisor watchdog: a hang needs the
 power key held for about 15 s. Do not leave the phone on a still screen (AMOLED).
+
+## Darwin 27 from the phone's flash (works, 2026-11-24)
+
+The system image lives in the `darwin` partition (sda33, `storage { }` in board.dts); only the 4 MB boot
+volume goes over USB. `/private/var` is kept between boots in `darwin` past block 2042368 (var_store).
+
+    # once, from Android (adb root): the full system image into darwin
+    LAUNCHDAEMONS=../ios27/jobs26 WORK=../ios27/image-tree-full \
+        python3 darwin/tools/mkimage26.py --metal ../ios27/system27-full.apfs
+    HAKIOS_BOARD=davinci DARWIN_WRITE=yes python3 darwin/tools/darwin-write.py write ../ios27/system27-full.apfs 0
+
+    # every boot (the phone in Android or fastboot)
+    ./bench enter && ./bench ramdisk ../ios27/flashboot.apfs
+    BENCH_DEFCONFIG=phone_first BENCH_CMDLINE="cpus=8 systrace=0 cpufreq=1 launchd_unsecure_cache=1 \
+        touchscreen=1 buttons=1 battery=1 root_apfs=ufs_darwin ufs=2 bootcpu=7 ufs_write=1 var_store=1" ./bench run
+
+- `bootcpu=7`: the loader stays on core 0 to serve the storage (and `bench screenshot` during the run);
+  `cpus=8` gives the kernel the other seven. The first boot with an empty store: `var_store=new`.
+- The UEFI must have `EnableUfsIOC = 0` (ConfigurationMapLib): davinci's IORT says UFS0 is not IO-coherent,
+  and with 1 HALIOMMU refuses the attach (0x18) and UFSDxe gives no Block I/O.
+- `firmware/davinci/darwin.json` (beside the kernel's checkout, not committed) names the partition for darwin-write.py.
