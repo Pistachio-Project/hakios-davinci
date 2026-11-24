@@ -110,10 +110,12 @@
 		// vendor kernel loads none and refuses an engine that is not I2C) and a 19.2 MHz clock; the touchscreen=-1 log says.
 		// Otherwise it drives the two pins by hand, as before.
 		serial-engine = <0x00a84000>;   // reg of qupv3_se7_i2c
-		clocks = <0x1800c 0x18010 0x18864>;     // gcc_qupv3_wrap_1_m_ahb_clk, gcc_qupv3_wrap_1_s_ahb_clk, gcc_qupv3_wrap1_s7_clk: halt_reg
+		clocks = <0x1800c 0x18010 0x18144>;     // gcc_qupv3_wrap_1_m_ahb_clk, gcc_qupv3_wrap_1_s_ahb_clk, gcc_qupv3_wrap1_s1_clk: halt_reg
+		                                // (the node's se-clk is GCC_QUPV3_WRAP1_S1_CLK = 89: "se7" is the chip-wide number,
+		                                // engine 1 of wrapper 1)
 		vote-register = <0x5200c>;      // their enable_reg (gcc-sdmmagpie.c)
-		votes = <18 19 20 21 29>;       // enable_mask: wrap1_core_2x, wrap1_core, the two bus clocks and the engine's
-		                                // (tools/qupclocks.py gcc-sdmmagpie.c 1 7)
+		votes = <18 19 20 21 23>;       // enable_mask: wrap1_core_2x, wrap1_core, the two bus clocks and the engine's
+		                                // (tools/qupclocks.py gcc-sdmmagpie.c 1 1)
 	};
 
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
