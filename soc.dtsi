@@ -74,6 +74,40 @@
 		// swr-tx-slew = <0x...>;       // TO FILL IN: each pin's field in that slew register (the vendor's pinctrl-lpi.c)
 	// };
 
+	// The SMMU (apps-smmu) and the streams of the DSPs the drivers share memory with, for the features
+	// "speaker-aw88261", "wifi-wcn6750" and "camera-sm7325".
+	smmu {
+		apps = <0x15000000>;            // apps_smmu: apps-smmu@15000000 (qcom,qsmmu-v500), reg "base"
+		audio-stream = <0x1b21 0x00>;   // msm_audio_ion (qcom,msm-audio-ion): its iommus <0x30 0x1b21 0x00>
+		wifi-stream = <0x240 0x01>;     // qcom,icnss@18800000 (the Wi-Fi firmware's node; no qcom,wpss on this
+		                                // phone): its iommus <0x30 0x240 0x01>
+		camera-stream = <0x900 0x460>;  // msm_cam_smmu_ife (qcom,msm-cam-smmu-cb): the first of its iommus pairs,
+		                                // <0x30 0x900 0x460>; the others are the IFEs' other streams
+	};
+
+	// The mailboxes and shared memory the processors use, for the features "adsp" and "wifi-wcn6750".
+	// ipc { } left out: its ipcc key is required, and SM7150 has no IPCC (the processors ring each other through the
+	// APCS mailbox). The values below are this phone's, kept for when a driver speaks the APCS mailbox.
+	// ipc {
+	// 	aoss = <0x0c300000>;            // qcom,qmp-aop@c300000 (qcom,qmp-mbox), reg "msgram" at 0xc300000
+	// 	// ipcc: not in the tree. SM7150 has no qcom,ipcc node; the processors ring each other through the
+	// 	// APCS mailbox instead (apcs_glb: mailbox@17c00000, qcom,sm8150-apcs-hmss-global; apcs: 0x17c0000c).
+	// 	smem = <0x86000000>;            // smem_region (reserved-memory smem@86000000), the memory-region of qcom,smem
+	// 	smem-size = <0x200000>;         // ... and its size
+	// 	smem-lock = <0x01f43000>;       // qcom,smem hwlocks = <&tcsr_mutex 3>: 3 x 0x1000 into tcsr_mutex_block
+	// 	                                // (syscon@1f40000)
+	// };
+
+	// RPMh: for the features "ddr-rpmh", "adsp" and "gpu-a660", and for the part drivers that ask it for a
+	// supply (the touch controllers', the speaker amplifier's, the cameras', Wi-Fi's).
+	rpmh {
+		cmd-db = <0x85f20000>;          // the command database: the stock XBL's memory map (uefiplat.cfg) "AOP CMD DB";
+		cmd-db-size = <0x20000>;        // the tree's qcom,cmd-db@c3f000c (8 bytes) is only AOP's pointer to it
+		rsc = <0x18220000>;             // apps_rsc: mailbox@18220000 (qcom,tcs-drv, qcom,drv-id = <2>), its first reg
+		tcs-offset = <0xd00>;           // the tree has no qcom,tcs-offset; apps_rsc's second reg is 0x18220d00, so
+		                                // 0xd00 from its base
+	};
+
 	// What the loader (arch/arm64/boot/) tells the kernel of the machine, for boards with a loader { } section.
 	platform {
 		io-base = <0x00400000>;         // the 7-series window: everything up to the GIC/OSM; LPASS (0x62000000) is outside it
