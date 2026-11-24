@@ -41,11 +41,9 @@ PATCHES = {
             (0x1970, "041c0012", "04008052", "charger init does not enable the watchdog (and w4 -> mov w4, #0)"),
             (0x1994, "051c0012", "05008052", "  ... (and w5 -> mov w5, #0; phoenix 0x1af8)"),
         ]),
-    "QcomPkg/Drivers/UFSDxe/UFSDxe.efi": (
-        "7549f618b3e511a5cedca84c6e76870062961add72753b37d0221a87ba5802dc", [
-            (0x24f8, "ff0301d1", "00008052", "MMU domain setup returns 0 at once (phoenix's own UFSDxe.patched.efi_phoenix)"),
-            (0x24fc, "f44f02a9", "c0035fd6", "  ... ret"),
-        ]),
+    # UFSDxe stays as it is: Silicium's UFS patch (skip the MMU domain the firmware "already set up") hangs
+    # davinci's UFSDxe after a fastboot boot, and its stock driver reaches BDS (found 2026-11-24 by timing
+    # probes; phoenix itself ships surya's patched UFSDxe, which hangs here too).
     "QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.efi": (
         "c48a12c5bbcb7b43de7463cd0b15305f3313c8bc4eb6c2a9584fbffe738c843c", [
             (0x37ac, "eb031932", "0b008052", "mass storage: non-removable (hard drive, not USB drive)"),

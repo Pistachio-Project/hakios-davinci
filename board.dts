@@ -11,6 +11,22 @@
 	// (Documentation/porting.md goes through them in the order to try).
 	features = <>;
 
+	// The UEFI the loader runs under: Mu-Silicium's davinciPkg (uefi/ here). FD_BASE and its size are
+	// the stock XBL's "UEFI FD" region (uefiplat.cfg), as phoenix's port has them.
+	uefi {
+		fd-base = <0x9FC00000>;
+		fd-size = <0x300000>;
+		header-version = <1>;
+	};
+
+	// How a plain run starts this phone: the tools refuse any phone whose bootloader is not davinci's,
+	// and the first runs use one core (Documentation/porting.md, step 4).
+	boot {
+		fastboot-product = "davinci";
+		cpus = <1>;
+		bootargs = "fb_scan=0";       // command-mode panel without display-scan yet: frames on a timer
+	};
+
 	// The panel: qcom,mdss_dsi_ss_fhd_ea_f10_cmd ("ss ea fhd cmd dsi panel")
 	backlight {
 		type = "soft";                  // "dcs" (0x51, 2 bytes, max 2047) once the clocks are checked on the phone
