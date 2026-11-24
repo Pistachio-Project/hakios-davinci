@@ -23,6 +23,7 @@
 	display {
 		dsi0 = <0x0ae94000>;            // the first DSI controller (cell-index 0), reg "dsi_ctrl"
 		intf1 = <0x0ae6b800>;           // for "display-scan": mdp_phys 0xae00000 + qcom,sde-intf-off[1] 0x6b800 (type "dsi")
+		pingpong = <0x0ae71000>;        // PINGPONG_0, for panel_autorefresh (cmdpanel.c): mdp_phys 0xae00000 + qcom,sde-pp-off[0] 0x71000 (others 0x800 apart)
 	};
 
 	// The SoC's own pins (TLMM), for the part drivers that drive them. SM7150's is tiled (pinctrl-sdmmagpie.c):

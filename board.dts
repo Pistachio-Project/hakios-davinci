@@ -14,7 +14,7 @@
 	// touch-gt9889 (taps at their places, after the vendor's configuration package), torch-pm6150l (lit 2 s),
 	// haptic-pmic-ldo (a 200 ms pulse felt).
 	features = "cpufreq-epss", "buttons-pmic", "ddr-rpmh", "battery-uefi", "touch-gt9889", "torch-pm6150l",
-	           "haptic-pmic-ldo";
+	           "haptic-pmic-ldo", "gpu-a618";
 
 	// The loader under davinciPkg: it tells the board by the GOP framebuffer, Silicium's "Display Reserved"
 	// region of the memory map (SimpleFbDxe).
@@ -39,7 +39,8 @@
 	boot {
 		fastboot-product = "davinci";
 		cpus = <1>;
-		bootargs = "fb_scan=0";         // display-scan not yet: INTF1 counters stay still on this command-mode panel (00:12, "no readout seen in 100 ms"); the ping-pong tear-check counters are the likely source
+		bootargs = "fb_scan=0", "adreno_zap_memory=0x97f15000"; // the zap shader's memory: gpu_region@97715000, reg 0x97f15000 0x2000 (phone.dts)
+		//         // display-scan not yet: INTF1 counters stay still on this command-mode panel (00:12, "no readout seen in 100 ms"); the ping-pong tear-check counters are the likely source
 	};
 
 	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
