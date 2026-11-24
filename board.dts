@@ -17,6 +17,8 @@
 		fb-base = <0x9C000000>;
 		uefi-charger;                   // davinciPkg has the vendor's QcomChargerDxe: the loader reads the battery through
 		                                // its protocols (reads only) for the feature "battery-uefi"
+		uefi-charger-no-this;           // BOOT.XF.3.1's charger drivers take no This (QcomCharger revision 0x10008):
+		                                // the out pointer is their first argument (seen: zeros with This)
 	};
 
 	// The UEFI the loader runs under: Mu-Silicium's davinciPkg (uefi/ here). FD_BASE and its size are
