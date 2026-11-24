@@ -29,13 +29,9 @@ PATCHES = {
         "24a310358db6549b98f6b0b4f4096594f7fc1cbbbf48249e168388fe11610def", [
             (0x16c8, "e1031f32", "21008052", "MDP init without setting up the MMU the firmware already set up"),
         ]),
-    "QcomPkg/Drivers/HALIOMMUDxe/HALIOMMUDxe.efi": (
-        "72bdfde0fb278a2a5bbaa6eb8a6f72a36d3b3b3e61864f6e6aad6f59c6da52e5", [
-            (0x15b8, "6e010094", "000080d2", "SDC1/SDC2/SDC4/USB MMU domains: not created again (bl -> mov x0, #0)"),
-            (0x1600, "5c010094", "000080d2", "  ..."),
-            (0x1648, "4a010094", "000080d2", "  ..."),
-            (0x1690, "38010094", "000080d2", "  ..."),
-        ]),
+    # HALIOMMUDxe stays as it is, too: Silicium's patch (SDC1/SDC2/SDC4/USB domains "already set up by the firmware",
+    # not created again) leaves USB without its SMMU context after a fastboot boot, and the first event poll of the
+    # USB device driver hangs; the stock driver gives working USB device mode (2026-11-24).
     "QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.efi": (
         "ac6bede609b6e2fbacc7696a5a73b122cae7b2446d087f7b5766b56e7a9705c8", [
             (0x1970, "041c0012", "04008052", "charger init does not enable the watchdog (and w4 -> mov w4, #0)"),

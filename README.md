@@ -4,7 +4,7 @@
 | --- | --- |
 | Device | Xiaomi Mi 9T |
 | SoC | Snapdragon 730 (SM7150-AA, "sdmmagpie"): 2× Cortex-A76 + 6× A55 (ARMv8.2, no PAC), Adreno 618, 6 GB, UFS 2.1; `soc.dtsi` |
-| State | Package only (2026-11-24): `tools/boards.py check` passes; not yet booted. No UEFI port yet. |
+| State | 2026-11-24: davinciPkg boots from `fastboot boot`, HakiOS's loader runs (`platform davinci`, display 1080 x 2340 at 0x9C000000) and answers over USB (`fastboot getvar board`). No kernel run yet. |
 
 Nothing in the procedure writes to the phone's storage. It is started with `fastboot boot` and runs
 from RAM; a reboot brings Android back. It needs an unlocked bootloader.
@@ -57,4 +57,12 @@ branch alone.
 - Touch is a **Goodix GT9889 on I2C** (0x5d, a GENI serial engine): HakiOS's Goodix driver is SPI only, and the
   pins need a tiled TLMM; both are work in the kernel before `touch-*` can be listed.
 - The GPU (Adreno 618) is not of the A660 family `board/adreno.c` knows: Darwin draws in software.
-- The UEFI is to be a Mu-Silicium port started from `Platforms/Xiaomi/phoenixPkg` (Poco X2, SM7150, `MooreaPkg`).
+- The UEFI is a Mu-Silicium port from `Platforms/Xiaomi/phoenixPkg` (Poco X2, SM7150, `MooreaPkg`): `uefi/`.
+  Three of phoenix's choices break davinci after a fastboot boot, each found by timing how long the phone took to
+  come back to Android (no serial, no screen needed): Silicium's UFSDxe patch hangs UFS, Silicium's HALIOMMUDxe
+  patch leaves USB without its SMMU context (the first USB event poll hangs), and PILDxe resets the phone at the
+  end of DXE. davinci uses its stock UFSDxe and HALIOMMUDxe and no PILDxe.
+- **No hypervisor watchdog.** SM7150's hypervisor answers the Gunyah virtual watchdog's SMCs with -1, so the
+  loader arms none: a hang under the loader or the kernel stays until the power button is held (about 15 s).
+- USB: this PC's chipset port stalled fastboot uploads; the phone on a USB 2.0 hub, one fastboot command per
+  bootloader session, a few seconds after it appears, works.
