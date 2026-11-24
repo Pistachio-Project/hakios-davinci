@@ -4,7 +4,7 @@
 | --- | --- |
 | Device | Xiaomi Mi 9T |
 | SoC | Snapdragon 730 (SM7150-AA, "sdmmagpie"): 2× Cortex-A76 + 6× A55 (ARMv8.2, no PAC), Adreno 618, 6 GB, UFS 2.1; `soc.dtsi` |
-| State | 2026-11-24: davinciPkg boots from `fastboot boot`, HakiOS's loader runs (`platform davinci`, display 1080 x 2340 at 0x9C000000) and answers over USB (`fastboot getvar board`). No kernel run yet. |
+| State | 2026-11-24: the loader runs from `fastboot boot`; the HakiOS kernel (xnu-12377, bring-up drivers, linked with LLVM's tools) boots on all 8 cores to the root wait, draws on the panel and returns to the loader on its own (`bench run`, `phone_first`, no system image). Needs hakios-xnu-kernel's `timer-intid` (branch `davinci`). |
 
 Nothing in the procedure writes to the phone's storage. It is started with `fastboot boot` and runs
 from RAM; a reboot brings Android back. It needs an unlocked bootloader.
