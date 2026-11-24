@@ -59,6 +59,23 @@
 		volume-up-name = "GPIO2 of the PM6150L";
 	};
 
+	// The flashlight, for the feature "torch-pm6150l" (torch=1 looks first): the PM6150L's flash LED module
+	// (qcom,qpnp-flash-led-v2, flash-led@d300 under the PMIC at SPMI slave 5) and the PMIC's temperature alarm
+	// (temp-alarm@2400, slave 4), as slave << 8 | the high byte of each block. Channel 0, Android's torch_0
+	// current (300 mA) at most.
+	torch {
+		flash = <0x5d3>;
+		alarm = <0x424>;
+	};
+
+	// The vibration motor, for the feature "haptic-pmic-ldo" (haptic_ldo=1 looks first): the PM6150's
+	// vibrator LDO (qcom,qpnp-vibrator-ldo, vibrator@5300 under slave 1) at the tree's
+	// qcom,vib-ldo-volt-uv. It has no timer of its own: the driver caps every pulse.
+	vibrator {
+		peripheral = <0x153>;
+		volt-uv = <3000000>;
+	};
+
 	// The PMIC's real-time clock, read once at boot (rtc=0 leaves it alone): SPMI slave << 8 | the high byte
 	// of its RTC_RW block's registers.
 	rtc {
