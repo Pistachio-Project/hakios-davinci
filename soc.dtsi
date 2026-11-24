@@ -22,10 +22,18 @@
 		dsi0 = <0x0ae94000>;            // the first DSI controller (cell-index 0), reg "dsi_ctrl"
 	};
 
-	// The SoC's own pins (TLMM): left out. SM7150's TLMM is tiled (pinctrl-sdmmagpie.c): GPIO n is at
-	// 0x03400000 + tile + 0x1000 n, tile WEST 0x100000, NORTH 0x500000 or SOUTH 0x900000 by pin. One base cannot
-	// describe it; the drivers that drive pins (touch, haptic, speaker) need a tiled form of pins { } first.
-	// (boards.py new took the audio LPI block 0x62b40000 for it.)
+	// The SoC's own pins (TLMM), for the part drivers that drive them. SM7150's is tiled (pinctrl-sdmmagpie.c):
+	// GPIO n is at 0x03400000 + its tile + 0x1000 n, the tile WEST, NORTH or SOUTH as that file's PINGROUP says.
+	// 119 GPIOs; the UFS and SDC pins after them have no register of this kind. (boards.py new took the audio LPI
+	// block 0x62b40000 for it.)
+	pins {
+		tlmm = <0x03400000>;
+		tlmm-tiles = <0x00100000 0x00500000 0x00900000>;        // WEST, NORTH, SOUTH
+		tlmm-tile-of = <2 2 2 2 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1
+		                2 0 1 1 2 2 2 2 2 2 2 2 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 1
+		                1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1
+		                1 1 1 1 2 0 0 0 0 0 0 1 1 1 0 1 1 0 2 2 1 1 1 1 1 1 1 1 1>;
+	};
 
 	// The PMIC arbiter (qcom,spmi-pmic-arb), by its reg-names: for the features "buttons-pmic",
 	// "torch-pm8350c" and "camera-sm7325".
