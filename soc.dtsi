@@ -78,5 +78,6 @@
 		cores = <8>;                    // the cpu@ nodes
 		core-shift = <8>;               // where the core's number is in its reg: 8 for 0x000, 0x100 ..., 0 for 0, 1 ...
 		small-cores = <0x3f>;           // optional: a bit for each core of the lowest capacity-dmips-mhz
+		timer-intid = <19>;             // the virtual timer: arm,armv8-timer's third PPI is 3 here (16 + 3), not 11
 	};
 };
