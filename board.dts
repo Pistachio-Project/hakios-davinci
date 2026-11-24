@@ -43,6 +43,13 @@
 		byte-order = "lsb-first";
 	};
 
+	// Holding the processors back when hot (Documentation/thermal.md): the slowest each group of cores is
+	// held back to, the six A55s and the two A76s of soc.dtsi's cpufreq { } (both within SM7150's OSM tables).
+	// thermal=1 only reads the sensors; thermal=2 holds back.
+	thermal {
+		floor-mhz = <1000 1100>;
+	};
+
 	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
 	// peripheral's registers.
 	buttons {
@@ -66,6 +73,22 @@
 		// memory = <0x95700000>;
 		// memory-size = <0x02600000>;
 	// };
+
+	// The touch controller, for the feature "touch-gt9889" (NOT LISTED YET: list it in features after a phone test,
+	// touchscreen=-1 first): a Goodix GT9889 on I2C, driven by hand. All from /sys/firmware/fdt (phone-live.dts):
+	// node goodix@5d (compatible "goodix,gt9889") under i2c@0xa84000, qupv3_se7_i2c.
+	touch-i2c {
+		sda = <6>;                      // qupv3_se7_i2c_active's pins "gpio6", "gpio7" (function qup11): data
+		scl = <7>;                      // ... and clock
+		interrupt = <9>;                // goodix,irq-gpio = <&tlmm 9>
+		reset = <8>;                    // goodix,reset-gpio = <&tlmm 8>
+		address = <0x5d>;               // reg
+		contacts = <10>;                // goodix,panel-max-id
+		coordinates = <1079 2339>;      // goodix,panel-max-x (0x437) and -y (0x923): the largest values of the 1080 x 2340 panel
+		analog-supply = "ldoc6";        // vtouch-supply = pm6150l_l6 (rpmh-regulator-ldoc6, qcom,resource-name "ldoc6")
+		analog-millivolts = <3000>;     // not the node's: the vendor driver asks 3.0 V of vtouch (goodix_ts_core.c:1042)
+		analog-enable = <5>;            // goodix,avdd-gpio = <&tlmm 5>, driven high before the regulator
+	};
 
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
 	mic {
