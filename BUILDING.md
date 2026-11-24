@@ -81,3 +81,20 @@ volume goes over USB. `/private/var` is kept between boots in `darwin` past bloc
 - The UEFI must have `EnableUfsIOC = 0` (ConfigurationMapLib): davinci's IORT says UFS0 is not IO-coherent,
   and with 1 HALIOMMU refuses the attach (0x18) and UFSDxe gives no Block I/O.
 - `firmware/davinci/darwin.json` (beside the kernel's checkout, not committed) names the partition for darwin-write.py.
+
+## The GPU (Adreno 618) and Metal (works, 2026-11-25)
+
+From lopro104's Pixel 4a branch (cherry-picked into hakios-xnu-kernel `davinci-sm7150`). All 21 bring-up steps pass on
+the Mi 9T, and backboardd draws with Metal on the Adreno: Liquid Glass shows.
+
+    # the GPU's firmware, from Android's /vendor/firmware, into firmware/davinci/fw/ (top level, never committed):
+    #   a630_sqe.fw a618_gmu.bin a615_zap.mdt a615_zap.b00..b02
+    # the Metal plug-in for the A618 (Mesa needs meson and ninja: pip-installed into the Mesa venv, on PATH)
+    PATH=$XNUDEPS/build/mesa/venv/bin:$PATH HAKIOS_METAL_CHIP=618 HAKIOS_METAL_TARGET=out/ios/libhakios-metal.a \
+        bash darwin/userland/metal.sh
+    bash darwin/userland/root26-darwin.sh            # the bundle and fw/ into the small image
+    # the run: as the flash boot above, plus
+    BENCH_CMDLINE="... gpu=1 adreno_delay=0 metal=1 metal_procs=backboardd" ./bench run
+
+- The zap shader's memory is the Mi 9T's gpu_region (0x97f15000), board bootarg `adreno_zap_memory`.
+- A run after a GPU run needs the phone reset first (the GMU's RSCC/PDC stay programmed): bench's fastboot boot does it.
