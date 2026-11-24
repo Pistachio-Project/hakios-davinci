@@ -87,5 +87,7 @@
 
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 
-  INF Binaries/davinci/QcomPkg/Drivers/PILDxe/PILDxe.inf
+  # PILDxe left out on davinci: starting the subsystems' firmware from this UEFI resets the phone at the end of
+  # DXE (found 2026-11-24 by timing probes); HakiOS's kernel starts the DSPs itself.
+  #INF Binaries/davinci/QcomPkg/Drivers/PILDxe/PILDxe.inf
   INF Binaries/davinci/QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf
