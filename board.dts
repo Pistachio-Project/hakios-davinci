@@ -54,12 +54,14 @@
 
 	// The panel: qcom,mdss_dsi_ss_fhd_ea_f10_cmd ("ss ea fhd cmd dsi panel")
 	backlight {
-		type = "soft";                  // "dcs" (0x51, 2 bytes, max 2047) once the clocks are checked on the phone
-		panel-mode = "command";
-		min = <4>;
-		max = <2047>;
-		bytes = <2>;
-		byte-order = "lsb-first";
+		type = "dcs";                   // MIPI DCS 0x51 through the DSI controller (v2.3: the driver wants 2.2 or later)
+		panel-mode = "command";          // qcom,mdss-dsi-panel-type = "dsi_cmd_mode" (phone.dts, qcom,mdss_dsi_ss_fhd_ea_f10_cmd)
+		min = <4>;                      // qcom,mdss-dsi-bl-min-level = <0x04> (phone.dts; davinci-sdmmagpie.dtsi:243)
+		max = <2047>;                   // qcom,mdss-dsi-bl-max-level = <0x7ff>; the HBM (0x53) is never touched
+		restore = <600>;                // the panel is left moderately lit for the loader (no init-level key in the node)
+		bytes = <2>;                    // the on-command is "51 00 00" (dsi-panel-ss-fhd-ea-f10-cmd.dtsi:150)
+		byte-order = "msb-first";       // Samsung 11-bit DBV, high bits first (node: bl-dcs-type-ss-ea; the vendor driver
+		                                // source is not in the reference tree, so this is from the DBV format: unverified)
 	};
 
 	// Holding the processors back when hot (Documentation/thermal.md): the slowest each group of cores is
