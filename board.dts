@@ -15,6 +15,8 @@
 	// region of the memory map (SimpleFbDxe).
 	loader {
 		fb-base = <0x9C000000>;
+		uefi-charger;                   // davinciPkg has the vendor's QcomChargerDxe: the loader reads the battery through
+		                                // its protocols (reads only) for the feature "battery-uefi"
 	};
 
 	// The UEFI the loader runs under: Mu-Silicium's davinciPkg (uefi/ here). FD_BASE and its size are
