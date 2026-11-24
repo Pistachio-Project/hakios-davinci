@@ -105,6 +105,15 @@
 		analog-supply = "ldoc6";        // vtouch-supply = pm6150l_l6 (rpmh-regulator-ldoc6, qcom,resource-name "ldoc6")
 		analog-millivolts = <3000>;     // not the node's: the vendor driver asks 3.0 V of vtouch (goodix_ts_core.c:1042)
 		analog-enable = <5>;            // goodix,avdd-gpio = <&tlmm 5>, driven high before the regulator
+		// The bus is qupv3_se7_i2c: engine 7 of QUP wrapper 1 (i2c@a84000, status "ok", the vendor's i2c-qcom-geni; pins
+		// gpio6/7 function qup11). The driver uses the engine only if the boot firmware left it with I2C firmware (the
+		// vendor kernel loads none and refuses an engine that is not I2C) and a 19.2 MHz clock; the touchscreen=-1 log says.
+		// Otherwise it drives the two pins by hand, as before.
+		serial-engine = <0x00a84000>;   // reg of qupv3_se7_i2c
+		clocks = <0x1800c 0x18010 0x18864>;     // gcc_qupv3_wrap_1_m_ahb_clk, gcc_qupv3_wrap_1_s_ahb_clk, gcc_qupv3_wrap1_s7_clk: halt_reg
+		vote-register = <0x5200c>;      // their enable_reg (gcc-sdmmagpie.c)
+		votes = <18 19 20 21 29>;       // enable_mask: wrap1_core_2x, wrap1_core, the two bus clocks and the engine's
+		                                // (tools/qupclocks.py gcc-sdmmagpie.c 1 7)
 	};
 
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
