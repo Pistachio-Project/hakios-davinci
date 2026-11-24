@@ -14,7 +14,7 @@
 	// touch-gt9889 (taps at their places, after the vendor's configuration package), torch-pm6150l (lit 2 s),
 	// haptic-pmic-ldo (a 200 ms pulse felt).
 	features = "cpufreq-epss", "buttons-pmic", "ddr-rpmh", "battery-uefi", "touch-gt9889", "torch-pm6150l",
-	           "haptic-pmic-ldo";
+	           "haptic-pmic-ldo", "display-scan";
 
 	// The loader under davinciPkg: it tells the board by the GOP framebuffer, Silicium's "Display Reserved"
 	// region of the memory map (SimpleFbDxe).
@@ -39,7 +39,7 @@
 	boot {
 		fastboot-product = "davinci";
 		cpus = <1>;
-		bootargs = "fb_scan=0";       // command-mode panel without display-scan yet: frames on a timer
+		bootargs = "fb_scan=1";         // display-scan; fb_scan=0 puts frames back on a timer if it misbehaves
 	};
 
 	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
