@@ -38,9 +38,16 @@
 	// and the first runs use one core (Documentation/porting.md, step 4).
 	boot {
 		fastboot-product = "davinci";
-		cpus = <1>;
-		bootargs = "fb_scan=0", "adreno_zap_memory=0x97f15000"; // the zap shader's memory: gpu_region@97715000, reg 0x97f15000 0x2000 (phone.dts)
-		//         // display-scan not yet: INTF1 counters stay still on this command-mode panel (00:12, "no readout seen in 100 ms"); the ping-pong tear-check counters are the likely source
+		cpus = <8>;                     // with bootcpu=7 the loader keeps core 0 (the storage, screenshots): the kernel has the other seven
+		// Darwin 27 from the flash with the GPU drawing (2026-11-25: 58-60 frames a second while things move, logs/112129-run.log):
+		// the A618 brought up at once (adreno_delay=0) and Metal shown to the window server, SpringBoard and the icon renderer;
+		// the panel's frames on its tear-effect pulses (panel_autorefresh=2: tear check programmed, set_tear_on sent through
+		// the DCS backlight, backlight=2); the zap shader's memory is gpu_region@97715000 (reg 0x97f15000 0x2000, phone.dts).
+		// fb_scan=0: the INTF1 counters stand still on this command-mode panel; the frames follow autorefresh instead.
+		bootargs = "bootcpu=7", "cpufreq=1", "touchscreen=1", "buttons=1", "battery=1", "backlight=2",
+		           "gpu=1", "adreno_delay=0", "adreno_zap_memory=0x97f15000", "metal=1",
+		           "metal_procs=iconservicesagent,SpringBoard,backboardd", "panel_autorefresh=2", "fb_scan=0",
+		           "launchd_unsecure_cache=1";
 	};
 
 	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
