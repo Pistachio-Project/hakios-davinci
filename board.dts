@@ -120,6 +120,13 @@
 		name = "the PM6150's RTC";
 	};
 
+	// The PMIC's fuel gauge (QGauge, qcom,qgauge@4800 of the PM6150 on slave 0), read at run time with batt_live=1:
+	// SPMI slave << 8 | the high byte of its registers.
+	qgauge {
+		peripheral = <0x048>;
+		name = "the PM6150's QGauge";
+	};
+
 	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
 	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
 	// adsp {
