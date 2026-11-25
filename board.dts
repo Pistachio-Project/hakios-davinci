@@ -170,7 +170,7 @@
 	// reserved memory (pil_modem_mem 0x8b000000 +0x8400000; modem.mdt spans 0x7e00000), the MSA (wlan_msa_region
 	// 0x97d00000, icnss qcom,wlan-msa-memory 0x100000), the icnss node's rails (vdd-cx-mx l9a 640 mV, xo l1c, rfa l2c, ch0 l10c;
 	// no ch1, so the Pixel's l11c stays alone). The RMTFS buffer has no reserved region here (Android's is memshare's, 2 MiB
-	// of memory it allocates): from the loader's low DMA memory, 4 MiB into lowdma=. The board data is chosen by the chip's
+	// of memory it allocates): from the loader's low DMA memory, 4 MiB into lowdma= (UEFI leaves none under 4 GB here: the loader carves it from the start of the 0xa2000000 block, 2026-11-25; with none the driver refuses to start the modem). The board data is chosen by the chip's
 	// board id (bdwlan.bNN of fw/wlan/; boot-arg wlan_bdf=NAME overrides), then the generic one.
 	wcn3990 {
 		mpss-size = <0x8400000>;
