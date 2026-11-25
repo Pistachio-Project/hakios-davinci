@@ -14,7 +14,7 @@
 	// touch-gt9889 (taps at their places, after the vendor's configuration package), torch-pm6150l (lit 2 s),
 	// haptic-pmic-ldo (a 200 ms pulse felt).
 	features = "cpufreq-epss", "buttons-pmic", "ddr-rpmh", "battery-uefi", "touch-gt9889", "torch-pm6150l",
-	           "haptic-pmic-ldo", "gpu-a618", "adsp-sm7150";
+	           "haptic-pmic-ldo", "gpu-a618", "adsp-sm7150", "wifi-wcn3990";
 
 	// The loader under davinciPkg: it tells the board by the GOP framebuffer, Silicium's "Display Reserved"
 	// region of the memory map (SimpleFbDxe).
