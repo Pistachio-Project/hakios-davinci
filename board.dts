@@ -158,6 +158,23 @@
 		config = "goodix_gt9886_cfg_f10.bin";
 	};
 
+	// The Wi-Fi through the modem, for the feature "wifi-wcn3990" (NOT LISTED YET: the Pixel 4a's driver, same SM7150 and
+	// WCN3990; mpss=1 wlanprobe=8 to try). What differs from the Pixel's defaults, from phone-live.dts: the modem's
+	// reserved memory (pil_modem_mem 0x8b000000 +0x8400000; modem.mdt spans 0x7e00000), the MSA (wlan_msa_region
+	// 0x97d00000, icnss qcom,wlan-msa-memory 0x100000), the icnss node's rails (vdd-cx-mx l9a 640 mV, xo l1c, rfa l2c, ch0 l10c;
+	// no ch1, so the Pixel's l11c stays alone). The RMTFS buffer has no reserved region here (Android's is memshare's, 2 MiB
+	// of memory it allocates): from the loader's low DMA memory, 4 MiB into lowdma=. The board data is chosen by the chip's
+	// board id (bdwlan.bNN of fw/wlan/; boot-arg wlan_bdf=NAME overrides), then the generic one.
+	wcn3990 {
+		mpss-size = <0x8400000>;
+		msa = <0x97D00000>;
+		msa-size = <0x100000>;
+		rmtfs-size = <0x200000>;
+		bdf = "bdwlan.b%02x", "bdwlan.bin";
+		rails = "ldoa9", "ldoc1", "ldoc2", "ldoc10";
+		rail-mv = <640 1800 1304 3312>;
+	};
+
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
 	mic {
 		codec-reset = <29>;
