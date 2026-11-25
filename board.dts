@@ -77,6 +77,14 @@
 	// thermal=1 only reads the sensors; thermal=2 holds back.
 	thermal {
 		floor-mhz = <1000 1100>;
+		// Per domain, as Android does (TSENS controller 0: cpu-0-0..5 = sensors 1-6, cpuss-0/1 = 7, 8, cpu-1-0..3 = 9-12,
+		// gpuss-0/1 = 13, 14; bit N of a mask is sensor N): each group of cores follows its own, the GPU's frequency is
+		// capped from the GPU's (thermal=2). gpu-trip/clear/critical are tenths of a degree (these are the defaults).
+		cpu-sensors = <0x7e 0x1f00>;
+		gpu-sensors = <0x6000>;
+		gpu-trip = <700>;
+		gpu-clear = <620>;
+		gpu-critical = <950>;
 	};
 
 	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
