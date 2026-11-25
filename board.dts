@@ -46,7 +46,7 @@
 		// fb_scan=0: the INTF1 counters stand still on this command-mode panel; the frames follow autorefresh instead.
 		bootargs = "bootcpu=7", "cpufreq=1", "touchscreen=1", "buttons=1", "battery=1", "backlight=2",
 		           "gpu=1", "adreno_delay=0", "adreno_zap_memory=0x97f15000", "metal=1",
-		           "metal_procs=iconservicesagent,SpringBoard,backboardd", "metal_gmem_binning=1", "panel_autorefresh=2", "fb_scan=0", "thermal=2", "torch=3", "haptic_ldo=3",
+		           "metal_procs=iconservicesagent,SpringBoard,backboardd", "metal_gmem_binning=1", "panel_autorefresh=2", "fb_scan=0", "thermal=2", "torch=3", "haptic_ldo=3", "fb_scanout=2",
 		           "launchd_unsecure_cache=1";
 	};
 
