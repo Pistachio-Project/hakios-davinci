@@ -173,6 +173,9 @@
 		bdf = "bdwlan.b%02x", "bdwlan.bin";
 		rails = "ldoa9", "ldoc1", "ldoc2", "ldoc10";
 		rail-mv = <640 1800 1304 3312>;
+		// The modem's, TFTP's (wlanmdsp.mbn, modem_pr/) and the board data's files (bdwlan.*) are read from image/ of the phone's own
+		// `modem` partition (FAT; with ufs=2), not from the boot image: /hakios/fw/ still wins for a file put there.
+		firmware-partition = "modem";
 	};
 
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
