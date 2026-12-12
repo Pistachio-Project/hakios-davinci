@@ -47,7 +47,10 @@
 		bootargs = "bootcpu=7", "cpufreq=1", "touchscreen=1", "battery=1", "backlight=2",
 		           "gpu=1", "adreno_zap_memory=0x97f15000", "metal=1",
 		           "metal_procs=iconservicesagent,SpringBoard", "metal_gmem_binning=1", "panel_autorefresh=2", "fb_scan=0", "thermal=2", "torch=3", "haptic_ldo=3", "fb_scanout=2", "amp=1", "edrserver=1", "fb_te_vsync=1", "ca_vbl=1",
-		           "launchd_unsecure_cache=1";
+		           "launchd_unsecure_cache=1",
+		           // Wi-Fi by default (2026-12-12, run wifi4): the modem DSP and the WCN3990 station (the driver's own defaults now:
+		           // wlanprobe=8, the whole station, and mpss_no_shutdown=1; the boot line has 607 characters, runs add their own).
+		           "mpss=1";
 	};
 
 	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
@@ -125,10 +128,29 @@
 	qgauge {
 		peripheral = <0x048>;
 		name = "the PM6150's QGauge";
+		sdam = <0x0b6>;                 // qcom,qg-sdam@b600: what Android's gauge driver saved (its charge, temperature, cycles); read only
+	};
+
+	// The PMIC's SMB5 charger (qcom,qpnp-smb5 of the PM6150): CHGR 0x010, DCDC 0x011, BATIF 0x012, USBIN 0x013, DCIN 0x014,
+	// TYPEC 0x015 and MISC 0x016 on slave 0 are consecutive from base. Read only, with battery_native=1 (boot-arg, off by
+	// default: no feature to list; the loader's battery=1 stays beside it as the fallback).
+	charger {
+		base = <0x010>;
+		name = "the PM6150's SMB5 charger";
 	};
 
 	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
 	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
+	// This phone lists "adsp-sm7150" instead, and the driver's chip_sm7150() (drivers/board/adsp.c) has the numbers, so
+	// no adsp { } is needed: pil_adsp_region 0x95700000 + 0x2600000 from phone-live.dts (Xiaomi's; the stock sdmmagpie.dtsi
+	// has 0x1e00000, and Xiaomi moved wlan_msa up to 0x97d00000 to make room), firmware fw/adsp.mdt + b00..b26 (b27 is bss: no file; the mdt is
+	// 8860 bytes, its 26 loaded segments relocatable, linked at 0x93c00000 and loaded at the region). Off unless adsp=1.
+	//
+	// The speaker (no node of its own: drivers/board/tfa9874.h has the wiring, from phone-live.dts): one NXP TFA9874 at I2C
+	// 0x34 on qupv3_se4 (gpio53 data, gpio54 clock, driven by hand), reset gpio12 (active high: high = no output), interrupt
+	// gpio56; fed by the primary MI2S (gpio49 bit clock, 50 frame sync, 51 data out, 52 data in; AFE port 0x1000). Played
+	// only with adsp=1 and sound=3/4 (or audio_tone=1), from the script fw/tfa9874.seq; never louder than 30 dB under full
+	// scale (software attenuation, the script names no volume field).
 	// adsp {
 		// firmware = "fw-audio-davinci";
 		// memory = <0x95700000>;
