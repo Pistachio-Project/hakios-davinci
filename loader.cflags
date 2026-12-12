@@ -1,0 +1,2 @@
+# where the davinci (Mi 9T) UEFI reserves the payload: 64 MB at 0x1F8C00000, the top of its 5.4 GB block of RAM
+-DPAYLOAD_BASE=0x1F8C00000ULL
