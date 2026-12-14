@@ -24,7 +24,7 @@ on the phone" are three different statements: give the date and the run for the 
 | Buttons | `buttons-pmic` / `buttons=1` | works: power and volume keys |
 | CPU frequency | `cpufreq-epss` / `cpufreq=1` | works: both clusters, governor with thermal limits; the A55 group runs at its top row (the loader keeps a core there) |
 | Scheduler | `amp=1` | works: Edge scheduler across A76 and A55. Using the A55s better is in progress |
-| GPU and Metal | `gpu-a618` / `gpu=1 metal=1` | works (2026-11-25): all 21 bring-up steps, Metal for the window server, SpringBoard and the icon renderer; shader-function memo and replay by default |
+| GPU and Metal | `gpu-a618` / `gpu=1 metal=1` | works (2026-11-25): all 21 bring-up steps, Metal for the window server, SpringBoard and the icon renderer; shader-function memo and replay by default. 2026-12-15: capability answers chosen for Adreno (YES only where the path suits it): CoreAnimation's compute imageblock blur is answered NO (`metal_caps_deny`, default `QuartzCore:1004`), so its fragment blur draws the lock-screen glass clock and buttons correctly at `metal_profile=5` (seen on the phone); no tile shaders, raster order groups, lossy compression or extended XR10; memoryless targets YES; `metal_caps_set=` switches any answer for an A/B. Wide-colour surfaces in 4 bytes a pixel by default (`xr10=0` turns it off): GPU time 19 s against 21.5 s on `ui_bench=1`, same fps |
 | Display | `panel_autorefresh=2 fb_scanout=2 ca_vbl=1` | works: frames on the panel's tear-effect pulses, zero-copy scan-out |
 | Brightness | `backlight=2` | works (2026-11-25): DCS backlight, the Settings slider |
 | Temperature | `thermal=2` | works (2026-11-25): per-domain sensors, GPU and A76 held back when hot |
