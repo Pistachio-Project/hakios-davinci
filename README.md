@@ -17,14 +17,14 @@ on the phone" are three different statements: give the date and the run for the 
 
 | What | Feature / boot argument | State |
 | --- | --- | --- |
-| Boot to the home screen | `root_apfs=ufs_darwin ufs=2 ufs_native=1` | works (2026-11-24, from flash; native UFS interrupts by default 2026-12-12) |
-| Data kept between boots | `/private/var` on HFS, `var_store=1` | works (2026-12-12) |
+| Boot to the home screen | `root_apfs=ufs_darwin ufs=2` (in the board's line) | works (2026-11-24, from flash; native UFS interrupts by default 2026-12-12; `ufs_native` default since 2026-12-15) |
+| Data kept between boots | `/private/var` on HFS, `var_store` | works (2026-12-12; `ufs_native`, `ufs_write` and `var_store` default on since 2026-12-15, `=0` turns each off) |
 | Whole RAM and swap | `loader.cflags` (payload at 0x1F8C00000), `swap_mb=2048` | works (2026-12-12): 5343 MB seen, 2 GiB of swap used and read back intact |
 | Touch | `touch-gt9889` / `touchscreen=1` | works (2026-11-24); idle 100 ms sleep by default |
 | Buttons | `buttons-pmic` / `buttons=1` | works: power and volume keys |
 | CPU frequency | `cpufreq-epss` / `cpufreq=1` | works: both clusters, governor with thermal limits; the A55 group runs at its top row (the loader keeps a core there) |
 | Scheduler | `amp=1` | works: Edge scheduler across A76 and A55. Using the A55s better is in progress |
-| GPU and Metal | `gpu-a618` / `gpu=1 metal=1` | works (2026-11-25): all 21 bring-up steps, Metal for the window server, SpringBoard and the icon renderer; shader-function memo and replay by default. 2026-12-15: capability answers chosen for Adreno (YES only where the path suits it): CoreAnimation's compute imageblock blur is answered NO (`metal_caps_deny`, default `QuartzCore:1004`), so its fragment blur draws the lock-screen glass clock and buttons correctly at `metal_profile=5` (seen on the phone); no tile shaders, raster order groups, lossy compression or extended XR10; memoryless targets YES; `metal_caps_set=` switches any answer for an A/B. Wide-colour surfaces in 4 bytes a pixel by default (`xr10=0` turns it off): GPU time 19 s against 21.5 s on `ui_bench=1`, same fps |
+| GPU and Metal | `gpu-a618` / `gpu=1 metal=1` | works (2026-11-25): all 21 bring-up steps, Metal for the window server, SpringBoard and the icon renderer; shader-function memo and replay by default. 2026-12-15: capability answers chosen for Adreno (YES only where the path suits it): CoreAnimation's compute imageblock blur is answered NO (`metal_caps_deny`, default `QuartzCore:1004`), so its fragment blur draws the lock-screen glass clock and buttons correctly at `metal_profile=5` (seen on the phone); no tile shaders, raster order groups, lossy compression or extended XR10; memoryless targets YES; `metal_caps_set=` switches any answer for an A/B. Wide-colour surfaces in 4 bytes a pixel by default (`xr10=0` turns it off): GPU time 19 s against 21.5 s on `ui_bench=1`, same fps. `metal_profile=7` (Apple6) reaches the home screen: MPS is told the name it keys its Apple6 kernels on (2026-12-15) |
 | Display | `panel_autorefresh=2 fb_scanout=2 ca_vbl=1` | works: frames on the panel's tear-effect pulses, zero-copy scan-out |
 | Brightness | `backlight=2` | works (2026-11-25): DCS backlight, the Settings slider |
 | Temperature | `thermal=2` | works (2026-11-25): per-domain sensors, GPU and A76 held back when hot |
