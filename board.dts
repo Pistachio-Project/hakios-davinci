@@ -50,7 +50,10 @@
 		           "launchd_unsecure_cache=1",
 		           // Wi-Fi by default (2026-12-12, run wifi4): the modem DSP and the WCN3990 station (the driver's own defaults now:
 		           // wlanprobe=8, the whole station, and mpss_no_shutdown=1; the boot line has 607 characters, runs add their own).
-		           "mpss=1";
+		           "mpss=1",
+		           // Flash root and the storage page (2026-12-15: every iOS run needs them; =0 / BENCH_PLAIN=1 turns them off;
+		           // ufs_native is the loader's and the kernel's default, run.c hc_requested).
+		           "root_apfs=ufs_darwin", "ufs=2";
 	};
 
 	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
