@@ -50,7 +50,7 @@
 		           "launchd_unsecure_cache=1",
 		           // iOS 27's hero poster (Mercury, drawn with Metal) as the wallpaper, 2026-12-18: its clock unstreaked by
 		           // surf_l10r (run 225609); poster_slow=1 so its slow first shader compile does not leave it black.
-		           "poster_hero=1", "poster_slow=1",
+		           "poster_hero=1", "poster_slow=1", "metal_msaa=4",
 		           // Venus hardware video by default (2026-12-19): the service on demand (core up only while a session is open),
 		           // VideoToolbox's decoder of ours for H.264 (HEVC: add hakios_vhevc=1, the 607-character boot line has no room). Off: venus=0 hakios_vdec=0.
 		           "venus=7", "venus_auto=1", "hakios_vdec=1",
