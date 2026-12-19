@@ -52,8 +52,8 @@
 		           // surf_l10r (run 225609); poster_slow=1 so its slow first shader compile does not leave it black.
 		           "poster_hero=1", "poster_slow=1",
 		           // Venus hardware video by default (2026-12-19): the service on demand (core up only while a session is open),
-		           // VideoToolbox's decoder of ours for H.264 and HEVC Main 8-bit. Off: venus=0 hakios_vdec=0.
-		           "venus=7", "venus_auto=1", "hakios_vdec=1", "hakios_vhevc=1",
+		           // VideoToolbox's decoder of ours for H.264 (HEVC: add hakios_vhevc=1, the 607-character boot line has no room). Off: venus=0 hakios_vdec=0.
+		           "venus=7", "venus_auto=1", "hakios_vdec=1",
 		           // Wi-Fi by default (2026-12-12, run wifi4): the modem DSP and the WCN3990 station (the driver's own defaults now:
 		           // wlanprobe=8, the whole station, and mpss_no_shutdown=1; the boot line has 607 characters, runs add their own).
 		           "mpss=1",
