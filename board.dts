@@ -46,8 +46,14 @@
 		// fb_scan=0: the INTF1 counters stand still on this command-mode panel; the frames follow autorefresh instead.
 		bootargs = "bootcpu=7", "cpufreq=1", "touchscreen=1", "battery=1", "backlight=2",
 		           "gpu=1", "adreno_zap_memory=0x97f15000", "metal=1",
-		           "metal_procs=iconservicesagent,SpringBoard", "metal_gmem_binning=1", "panel_autorefresh=2", "fb_scan=0", "thermal=2", "torch=3", "haptic_ldo=3", "fb_scanout=2", "amp=1", "edrserver=1", "fb_te_vsync=1", "ca_vbl=1",
+		           "metal_procs=iconservicesagent,SpringBoard,MercuryPosterExtension", "metal_gmem_binning=1", "panel_autorefresh=2", "fb_scan=0", "thermal=2", "torch=3", "haptic_ldo=3", "fb_scanout=2", "amp=1", "edrserver=1", "fb_te_vsync=1", "ca_vbl=1",
 		           "launchd_unsecure_cache=1",
+		           // iOS 27's hero poster (Mercury, drawn with Metal) as the wallpaper, 2026-12-18: its clock unstreaked by
+		           // surf_l10r (run 225609); poster_slow=1 so its slow first shader compile does not leave it black.
+		           "poster_hero=1", "poster_slow=1",
+		           // Venus hardware video by default (2026-12-19): the service on demand (core up only while a session is open),
+		           // VideoToolbox's decoder of ours for H.264 and HEVC Main 8-bit. Off: venus=0 hakios_vdec=0.
+		           "venus=7", "venus_auto=1", "hakios_vdec=1", "hakios_vhevc=1",
 		           // Wi-Fi by default (2026-12-12, run wifi4): the modem DSP and the WCN3990 station (the driver's own defaults now:
 		           // wlanprobe=8, the whole station, and mpss_no_shutdown=1; the boot line has 607 characters, runs add their own).
 		           "mpss=1",
@@ -144,16 +150,6 @@
 
 	// The audio DSP, for the feature "adsp": its reserved memory is from the tree; the directory with
 	// this phone's adsp.mdt and its parts is yours to name (arch/arm64/boot/dts/_template/board.dts).
-	// This phone lists "adsp-sm7150" instead, and the driver's chip_sm7150() (drivers/board/adsp.c) has the numbers, so
-	// no adsp { } is needed: pil_adsp_region 0x95700000 + 0x2600000 from phone-live.dts (Xiaomi's; the stock sdmmagpie.dtsi
-	// has 0x1e00000, and Xiaomi moved wlan_msa up to 0x97d00000 to make room), firmware fw/adsp.mdt + b00..b26 (b27 is bss: no file; the mdt is
-	// 8860 bytes, its 26 loaded segments relocatable, linked at 0x93c00000 and loaded at the region). Off unless adsp=1.
-	//
-	// The speaker (no node of its own: drivers/board/tfa9874.h has the wiring, from phone-live.dts): one NXP TFA9874 at I2C
-	// 0x34 on qupv3_se4 (gpio53 data, gpio54 clock, driven by hand), reset gpio12 (active high: high = no output), interrupt
-	// gpio56; fed by the primary MI2S (gpio49 bit clock, 50 frame sync, 51 data out, 52 data in; AFE port 0x1000). Played
-	// only with adsp=1 and sound=3/4 (or audio_tone=1), from the script fw/tfa9874.seq; never louder than 30 dB under full
-	// scale (software attenuation, the script names no volume field).
 	// adsp {
 		// firmware = "fw-audio-davinci";
 		// memory = <0x95700000>;

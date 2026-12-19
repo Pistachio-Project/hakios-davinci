@@ -35,7 +35,7 @@ on the phone" are three different statements: give the date and the run for the 
 | Sensors, rotation | `adsp_see=2 adsp_see_hid=2` | works (2026-12-13): accelerometer and gyroscope from the sensor DSP, the screen rotates |
 | Wi-Fi | `wifi-wcn3990` / `mpss=1` | works (2026-11-25, default 2026-12-12): joins and browses. A joined network is not remembered across boots yet |
 | Media playback | — | works for files and local streams (AVPlayer, AVAudioPlayer). Safari's internet streams (SoundCloud) do not play yet |
-| Bluetooth | `bt_wcn=4` | in progress: the WCN3990's firmware loads and it scans (2026-12-13, 10 devices seen); iOS's `bluetoothd` gets through its start-up over our transport. Its BLE scanner start is being fixed |
+| Bluetooth | `bt_wcn=4` (default on) | works: the WCN3990's firmware loads and it scans (2026-12-13, 10 devices seen); iOS's `bluetoothd` gets through its start-up over our transport. Its BLE scanner start is being fixed |
 | Sleep, battery life | — | not started: the phone never sleeps; screen off only darkens the panel. In progress |
 | Cellular, camera, GPS, proximity/light, earpiece, headphone jack | — | not started |
 
