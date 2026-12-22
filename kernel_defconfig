@@ -25,6 +25,8 @@ adreno_zap_memory=0x97f15000
 metal=1
 metal_procs=iconservicesagent,SpringBoard,MercuryPosterExtension
 metal_gmem_binning=1
+# The thread that waits for the GPU at CoreAnimation's own priority: at the default 37 it was left without a core for up to 0.9 s. 0: off
+metal_wprio=55
 poster_hero=1
 
 # Venus video, on demand; hakios_vdec: VideoToolbox's H.264 through it (HEVC: hakios_vhevc=1)
