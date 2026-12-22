@@ -1,0 +1,40 @@
+# The Mi 9T's boot arguments, built into its kernel (KERNEL_DEFCONFIG=arch/arm64/boot/dts/davinci/kernel_defconfig):
+# a run's own argument of the same name wins. What the loader itself reads (bootcpu, battery, ufs, cpus) stays in
+# board.dts's bootargs. For a kernel built without it: BENCH_DEFCONFIG=this file.
+
+# Processor and heat
+cpufreq=1
+amp=1
+thermal=2
+
+# Panel: frames on its tear-effect pulses (panel_autorefresh=2: tear check programmed, set_tear_on sent through the DCS
+# backlight). fb_scan=0: the INTF1 counters stand still on this command-mode panel
+backlight=2
+panel_autorefresh=2
+fb_scan=0
+fb_scanout=2
+fb_te_vsync=1
+ca_vbl=1
+edrserver=1
+
+touchscreen=1
+
+# GPU and Metal; the zap shader's memory is gpu_region@97715000 (reg 0x97f15000 0x2000, phone.dts)
+gpu=1
+adreno_zap_memory=0x97f15000
+metal=1
+metal_procs=iconservicesagent,SpringBoard,MercuryPosterExtension
+metal_gmem_binning=1
+poster_hero=1
+
+# Venus video, on demand; hakios_vdec: VideoToolbox's H.264 through it (HEVC: hakios_vhevc=1)
+venus=7
+venus_auto=1
+hakios_vdec=1
+
+# The modem DSP, for the WCN3990 Wi-Fi
+mpss=1
+
+# System from the flash
+root_apfs=ufs_darwin
+launchd_unsecure_cache=1

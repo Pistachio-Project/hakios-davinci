@@ -39,27 +39,8 @@
 	boot {
 		fastboot-product = "davinci";
 		cpus = <8>;                     // with bootcpu=7 the loader keeps core 0 (the storage, screenshots): the kernel has the other seven
-		// Darwin 27 from the flash with the GPU drawing (2026-11-25: 58-60 frames a second while things move, logs/112129-run.log):
-		// the A618 brought up at once (adreno_delay=0) and Metal shown to the window server, SpringBoard and the icon renderer;
-		// the panel's frames on its tear-effect pulses (panel_autorefresh=2: tear check programmed, set_tear_on sent through
-		// the DCS backlight, backlight=2); the zap shader's memory is gpu_region@97715000 (reg 0x97f15000 0x2000, phone.dts).
-		// fb_scan=0: the INTF1 counters stand still on this command-mode panel; the frames follow autorefresh instead.
-		bootargs = "bootcpu=7", "cpufreq=1", "touchscreen=1", "battery=1", "backlight=2",
-		           "gpu=1", "adreno_zap_memory=0x97f15000", "metal=1",
-		           "metal_procs=iconservicesagent,SpringBoard,MercuryPosterExtension", "metal_gmem_binning=1", "panel_autorefresh=2", "fb_scan=0", "thermal=2", "torch=3", "haptic_ldo=3", "fb_scanout=2", "amp=1", "edrserver=1", "fb_te_vsync=1", "ca_vbl=1",
-		           "launchd_unsecure_cache=1",
-		           // iOS 27's hero poster (Mercury, drawn with Metal) as the wallpaper, 2026-12-18: its clock unstreaked by
-		           // surf_l10r (run 225609); poster_slow=1 so its slow first shader compile does not leave it black.
-		           "poster_hero=1", "poster_slow=1", "metal_msaa=4",
-		           // Venus hardware video by default (2026-12-19): the service on demand (core up only while a session is open),
-		           // VideoToolbox's decoder of ours for H.264 (HEVC: add hakios_vhevc=1, the 607-character boot line has no room). Off: venus=0 hakios_vdec=0.
-		           "venus=7", "venus_auto=1", "hakios_vdec=1",
-		           // Wi-Fi by default (2026-12-12, run wifi4): the modem DSP and the WCN3990 station (the driver's own defaults now:
-		           // wlanprobe=8, the whole station, and mpss_no_shutdown=1; the boot line has 607 characters, runs add their own).
-		           "mpss=1",
-		           // Flash root and the storage page (2026-12-15: every iOS run needs them; =0 / BENCH_PLAIN=1 turns them off;
-		           // ufs_native is the loader's and the kernel's default, run.c hc_requested).
-		           "root_apfs=ufs_darwin", "ufs=2";
+		// Only what the loader reads: the rest is built into the kernel (kernel_defconfig, beside this file)
+		bootargs = "bootcpu=7", "battery=1", "ufs=2";
 	};
 
 	// The port's own partition: entry 33 of sda (LUN 0), added after userdata (which was shrunk to make
