@@ -14,7 +14,10 @@
 	// touch-gt9889 (taps at their places, after the vendor's configuration package), torch-pm6150l (lit 2 s),
 	// haptic-pmic-ldo (a 200 ms pulse felt).
 	features = "cpufreq-epss", "buttons-pmic", "ddr-rpmh", "battery-uefi", "touch-gt9889", "torch-pm6150l",
-	           "haptic-pmic-ldo", "gpu-a618", "adsp-sm7150", "wifi-wcn3990";
+	           "haptic-pmic-ldo", "gpu-a618", "adsp-sm7150", "wifi-wcn3990",
+	           "camera-probe-sm7150", "led-pm6150l", "nfc-nq";
+	// camera-probe-sm7150, led-pm6150l and nfc-nq have NOT been seen on the phone yet: listed so that cam_probe=, led=
+	// and nfc= (all off by default) can try them.
 
 	// The loader under davinciPkg: it tells the board by the GOP framebuffer, Silicium's "Display Reserved"
 	// region of the memory map (SimpleFbDxe).
@@ -96,6 +99,31 @@
 	torch {
 		flash = <0x5d3>;
 		alarm = <0x424>;
+	};
+
+	// The NFC controller, for the feature "nfc-nq" (nfc=1 first; not yet seen on the phone): /sys/firmware/fdt
+	// i2c@888000 (qupv3_se2_i2c) nq@28. The download pin is only ever driven low; CLKREQ (gpio31) is left alone.
+	nfc {
+		sda = <34>;                     // the bus's pins (function qup02), driven by hand
+		scl = <35>;
+		irq = <37>;                     // qcom,nq-irq
+		enable = <67>;                  // qcom,nq-ven
+		firmware = <36>;                // qcom,nq-firm
+		address = <0x28>;               // reg
+	};
+
+	// The rear cameras, for the feature "camera-probe-sm7150" (cam_probe=1). Android's tree (phone.dts
+	// qcom,cam-sensor@1 and @3; davinci-sdmmagpie-camera-sensor.dtsi): each sensor is SDA, SCL, reset, MCLK number,
+	// MCLK pin. Supplies by their RPMh names: cam_vio 1.8 V (L16A), cam_v_custom1 at its regulator's least, 2.95 V
+	// (L9C: the sensor asks 2.856 to 3.008), cam_vdig 1.352 V (S8C). cam_vana is the BOB, which is left alone.
+	camera-probe {
+		vio = "ldoa16 1800mV";
+		vaux = "ldoc9 2950mV";
+		vdig = "smpc8 1352mV";
+		ov8856 = <19 20 24 3 16>;       // tele: CCI0 master 1
+		ov8856-enable-pmic = <0x4c7>;   // GPIO8 of the PM6150L
+		s5k3l6 = <27 28 25 1 14>;       // ultra-wide: CCI1 master 0
+		s5k3l6-enable = <29>;
 	};
 
 	// The vibration motor, for the feature "haptic-pmic-ldo" (haptic_ldo=1 looks first): the PM6150's

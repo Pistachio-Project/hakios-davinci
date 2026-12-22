@@ -12,6 +12,7 @@
 	clocks {
 		gcc = <0x00100000>;             // clock-controller@100000 (qcom,CODENAME-gcc); the only key of this section
 		                                // that the part drivers need
+		camcc = <0x0ad00000>;           // clock-controller@ad00000 (qcom,camcc-sdmmagpie): for "camera-probe-sm7150"
 		gcc-disp-ahb-cbcr = <0xb00c>;   // gcc_disp_ahb_clk .halt_reg (gcc-sdmmagpie.c)
 		dispcc = <0x0af00000>;          // clock-controller@af00000 (qcom,CODENAME-dispcc)
 		dispcc-mdss-gdscr = <0x3000>;   // mdss_core_gdsc at 0xaf03000 (sdmmagpie-gdsc.dtsi)
