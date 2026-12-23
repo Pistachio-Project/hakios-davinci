@@ -147,6 +147,7 @@
 		peripheral = <0x048>;
 		name = "the PM6150's QGauge";
 		sdam = <0x0b6>;                 // qcom,qg-sdam@b600: what Android's gauge driver saved (its charge, temperature, cycles); read only
+		adc = <0x031>;                  // pm6150 vadc@3100: the battery's thermistor (bat_therm, 0x4a), measured at every look
 	};
 
 	// The PMIC's SMB5 charger (qcom,qpnp-smb5 of the PM6150): CHGR 0x010, DCDC 0x011, BATIF 0x012, USBIN 0x013, DCIN 0x014,
