@@ -6,6 +6,8 @@
 cpufreq=1
 amp=1
 thermal=2
+# The memory's speed follows the load, as Android's does (0: always the most). 4 boots a side: no fps change beyond the noise
+pm_ddr=1
 
 # Panel: frames on its tear-effect pulses (panel_autorefresh=2: tear check programmed, set_tear_on sent through the DCS
 # backlight). fb_scan=0: the INTF1 counters stand still on this command-mode panel
