@@ -35,6 +35,9 @@ venus_auto=1
 hakios_vdec=1
 # the speaker's lighter effect chain: less audio CPU, no difference by ear (2026-12-25); speaker_chain=0 is Apple's
 speaker_chain=2
+# compressed scanout (UBWC): 1% lows better in 4+4 runs (2026-12-25); screen recording skips compressed frames, record with fb_ubwc=0
+fb_ubwc=1
+fb_ubwc_swizzle=6
 
 # The modem DSP, for the WCN3990 Wi-Fi
 mpss=1
