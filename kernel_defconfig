@@ -33,6 +33,8 @@ poster_hero=1
 venus=7
 venus_auto=1
 hakios_vdec=1
+# the speaker's lighter effect chain: less audio CPU, no difference by ear (2026-12-25); speaker_chain=0 is Apple's
+speaker_chain=2
 
 # The modem DSP, for the WCN3990 Wi-Fi
 mpss=1
