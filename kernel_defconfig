@@ -38,6 +38,8 @@ speaker_chain=2
 # compressed scanout (UBWC): 1% lows better in 4+4 runs (2026-12-25); screen recording skips compressed frames, record with fb_ubwc=0
 fb_ubwc=1
 fb_ubwc_swizzle=6
+# videos on their own layer are scaled by the display, not the small cores (2026-12-25); with fb_ubwc=1 the CPU path drops frames
+fb_video_pipe=1
 
 # The modem DSP, for the WCN3990 Wi-Fi
 mpss=1
